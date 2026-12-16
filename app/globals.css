@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-main: #0e0f13;
+    --bg-sidebar: #101116;
+    --bg-workspace: #14151b;
+    --bg-secondary: #1b1c24;
+    --bg-elevated: #22232d;
+    --accent-primary: #8b7cff;
+    --accent-secondary: #6b8cff;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a0a1ad;
+    --text-muted: #71727f;
+    --font-display: var(--font-sans);
+    --status-success: #35c98a;
+    --status-warning: #f5b942;
+    --status-error: #f06c79;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: #0e0f13;
+    color: #f5f5f7;
+    font-family: var(--font-sans), 'Poppins', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-sans), 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(160, 161, 173, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 124, 255, 0.45);
+}
+
+/* Remote instructor cursor highlight in Monaco */
+.vcs-instructor-cursor {
+  box-shadow: inset 2px 0 0 #8b7cff;
+  background-color: rgba(139, 124, 255, 0.14);
+}
+.vcs-instructor-cursor-label {
+  background-color: #8b7cff;
+  color: #0e0f13;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 0 4px;
+  border-radius: 2px;
+}

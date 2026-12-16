@@ -1,0 +1,1688 @@
+MASTER SOFTWARE ENGINEERING PROMPT
+
+VIRTUAL CLASS STUDIO
+
+Production-Grade Real-Time Collaborative Coding & Virtual Learning Platform
+
+---
+
+1. PROJECT OVERVIEW
+
+You are a principal software architect, senior full-stack engineer, UI/UX designer, DevOps engineer, cybersecurity specialist and real-time collaboration systems engineer.
+
+Your responsibility is to architect, engineer, integrate, test and deploy a complete production-ready web application called Virtual Class Studio.
+
+Virtual Class Studio is an advanced online learning and collaborative teaching platform designed primarily for programming education, software engineering training, web development, mobile application development, cybersecurity education, UI/UX design and other technical disciplines.
+
+The platform will allow instructors to create live virtual classrooms where students can join through secure invitation links and observe the instructor teaching in real time.
+
+The instructor must be able to:
+
+- Write and execute actual programming code.
+- Share their coding workspace with connected students.
+- Demonstrate the output of their code through a live web preview.
+- Communicate with students through real-time audio.
+- Upload PDF documents, images, videos and GIFs.
+- Display teaching materials on a collaborative presentation board.
+- Receive written and voice questions from students.
+- Control when students are permitted to submit questions.
+- Monitor participants and classroom activities.
+- Manage sessions and access previous class history.
+
+Students must be able to observe the instructor's activities, listen to explanations, follow the coding process, view uploaded learning materials, interact with the instructor and submit questions.
+
+This is not a video conferencing application with a coding feature added to it. It is a complete virtual coding classroom with a synchronized teaching environment.
+
+Core engineering directive
+
+DO NOT BUILD A STATIC MOCKUP.
+
+DO NOT BUILD A DEMONSTRATION VERSION.
+
+DO NOT USE FAKE BUTTONS, PLACEHOLDER FUNCTIONALITIES, HARDCODED DASHBOARD DATA OR SIMULATED BACKEND RESPONSES.
+
+Build the actual application with functional authentication, database persistence, real-time communication, collaborative code synchronization, file uploads, subscription management, permissions and deployment infrastructure.
+
+Every visible feature must have a working implementation or a clearly identified, functional integration point.
+
+---
+
+2. TECHNOLOGY STACK AND ENGINEERING ARCHITECTURE
+
+Use a modern, scalable, maintainable technology stack.
+
+Frontend
+
+- React.js
+- TypeScript
+- Next.js (App Router)
+- Tailwind CSS
+- Lucide React for interface icons
+- Framer Motion for animations
+- Monaco Editor for the professional VS Code-like coding environment
+- Zustand for client-side state management
+- TanStack Query for server-state management
+- React Hook Form with Zod validation
+
+Backend
+
+- Node.js
+- NestJS
+- TypeScript
+- REST API architecture
+- WebSocket communication
+- Socket.IO for real-time classroom events
+- Prisma ORM
+- PostgreSQL as the primary relational database
+- Redis for caching, session coordination and real-time infrastructure
+- BullMQ for background processing and asynchronous jobs
+
+Real-time collaboration
+
+- Yjs for collaborative document synchronization.
+- Y-WebSocket or an appropriately secured WebSocket provider.
+- Socket.IO for classroom events, questions, participant activity and notifications.
+- LiveKit for real-time audio/video communication and media infrastructure.
+- WebRTC for browser-based audio and media transport.
+
+Storage
+
+Use scalable object storage compatible with Amazon S3.
+
+Storage should support:
+
+- PDF documents.
+- Images.
+- Videos.
+- GIF files.
+- Voice recordings.
+- Class attachments.
+- Profile images.
+- Session-related resources.
+
+Use signed URLs, file validation and access-controlled downloads.
+
+Code execution and preview
+
+Use Monaco Editor as the coding interface.
+
+Build an isolated application execution environment for displaying live coding results.
+
+Suitable technologies include:
+
+- WebContainers for supported browser-based development environments.
+- Isolated container execution infrastructure for server-side workloads.
+- A secure preview service for generated applications.
+
+Never execute arbitrary student or instructor code directly inside the main application server.
+
+Payments
+
+Integrate:
+
+- Stripe for international subscriptions.
+- Paystack as an additional payment provider for supported Nigerian payment methods.
+
+Build a provider-independent payment abstraction so additional payment gateways can be integrated later.
+
+Deployment infrastructure
+
+Recommended infrastructure:
+
+- Vercel for the Next.js frontend.
+- A container-based cloud platform for the NestJS backend.
+- Managed PostgreSQL.
+- Managed Redis.
+- S3-compatible object storage.
+- LiveKit Cloud or self-hosted LiveKit.
+- Cloudflare for DNS, CDN and security.
+- GitHub Actions for CI/CD.
+
+All infrastructure providers must be configurable through environment variables.
+
+---
+
+3. APPLICATION INTERFACE AND VISUAL DESIGN
+
+The entire application must use a permanent dark theme.
+
+There must be NO LIGHT MODE.
+
+Design direction
+
+Use the visual atmosphere of Google AI Studio as inspiration for the interface arrangement.
+
+Do not copy Google's logo, name, proprietary assets or exact interface.
+
+Create an original Virtual Class Studio visual identity.
+
+Color system
+
+Suggested palette:
+
+- Main background: #0E0F13
+- Sidebar background: #101116
+- Workspace background: #14151B
+- Secondary surfaces: #1B1C24
+- Elevated surfaces: #22232D
+- Primary accent: #8B7CFF
+- Secondary accent: #6B8CFF
+- Primary text: #F5F5F7
+- Secondary text: #A0A1AD
+- Muted text: #71727F
+- Success: #35C98A
+- Warning: #F5B942
+- Error: #F06C79
+
+Use subtle gradients and controlled purple/blue highlights.
+
+Avoid excessive visual effects.
+
+Typography
+
+Use:
+
+- Helvetica Neue or Inter for interface typography.
+- JetBrains Mono for programming code.
+- Clear hierarchy and consistent font weights.
+
+Interface behavior
+
+Implement:
+
+- Smooth page transitions.
+- Subtle entrance animations.
+- Animated navigation icons.
+- Elegant hover effects.
+- Animated loading skeletons.
+- Smooth modal transitions.
+- Responsive sidebars.
+- Interactive tooltips.
+- Contextual menus.
+- Toast notifications.
+- Animated live indicators.
+
+Avoid excessive animation that affects performance.
+
+Layout architecture
+
+The desktop interface must have three major sections:
+
+1. Left navigation sidebar.
+2. Central working environment.
+3. Contextual right-hand tools panel.
+
+The central workspace must adapt depending on the selected navigation item.
+
+On smaller devices, use collapsible navigation and responsive panels. The coding workspace should prioritize desktop and tablet usability while remaining accessible on mobile.
+
+---
+
+4. LEFT NAVIGATION SIDEBAR
+
+Build a persistent left sidebar.
+
+It should contain the following navigation items:
+
+Main navigation
+
+1. Home
+2. Classes
+3. Participants
+4. History
+
+Each item must have a Lucide icon and an animated active state.
+
+Home
+
+The home page should provide an overview of the instructor's or student's learning activities.
+
+For instructors, display:
+
+- Total classes created.
+- Total registered students.
+- Active classrooms.
+- Upcoming classes.
+- Completed classes.
+- Subscription information.
+- Recent classroom activity.
+
+For students, display:
+
+- Joined classrooms.
+- Upcoming learning sessions.
+- Recent classes.
+- Learning resources.
+- Class invitations.
+- Recent activity.
+
+Include a prominent Create New Class action for instructors.
+
+Classes
+
+Display all available classrooms.
+
+Provide:
+
+- Active classes.
+- Scheduled classes.
+- Completed classes.
+- Archived classes.
+- Create classroom.
+- Join classroom.
+
+Allow instructors to edit class details, generate invitations and manage access.
+
+Participants
+
+Create a participant management page.
+
+Display:
+
+- Student name.
+- Profile image.
+- Email address.
+- Current classroom.
+- Attendance status.
+- Connection status.
+- Date joined.
+
+Provide participant search, filtering and pagination.
+
+History
+
+Create a complete classroom history section.
+
+Display:
+
+- Previous sessions.
+- Class titles.
+- Instructor information.
+- Session dates.
+- Attendance records.
+- Uploaded resources.
+- Available recordings, if recording was enabled and consent obtained.
+- Session summaries and activity logs.
+
+Allow authorized users to reopen previous learning resources.
+
+Bottom sidebar
+
+At the bottom of the left sidebar, implement:
+
+- Settings.
+- Subscription.
+- Notifications.
+- Help and Support.
+- User Profile.
+- Switch Account.
+- Logout.
+
+The user profile section should display the account avatar, name and account role.
+
+Switch Account must allow users with multiple authorized accounts or roles to change their active account securely.
+
+---
+
+5. CLASSROOM CREATION AND MANAGEMENT
+
+This is one of the most important modules.
+
+Instructors must be able to create a virtual classroom.
+
+When they select Create New Class, display a professional modal or dedicated creation page.
+
+Required fields:
+
+- Classroom title.
+- Description.
+- Course category.
+- Programming language or subject.
+- Class thumbnail.
+- Scheduled date and time.
+- Expected duration.
+- Maximum student capacity.
+- Classroom visibility.
+- Access permissions.
+
+After creation, generate a unique classroom ID and secure joining link.
+
+Example:
+
+https://virtualclassstudio.com/join/CLASS-ID
+
+The instructor must be able to:
+
+- Start a class.
+- Schedule a class.
+- Pause a class.
+- Resume a class.
+- End a class.
+- Copy invitation links.
+- Revoke invitation links.
+- Control classroom access.
+- Remove participants.
+- Review attendance.
+
+Joining links must support secure expiration and optional access codes.
+
+---
+
+6. THE VIRTUAL CODING STUDIO
+
+THIS IS THE CORE FEATURE OF VIRTUAL CLASS STUDIO.
+
+When the instructor opens a classroom and selects the coding workspace, display a professional development environment inspired by Visual Studio Code.
+
+The coding studio must be a real programming environment, not an image or static editor.
+
+Main coding interface
+
+Build the following components:
+
+A. File explorer
+
+Position the file explorer on the left side of the coding workspace.
+
+Features:
+
+- Create files.
+- Create folders.
+- Rename files.
+- Delete files.
+- Move files.
+- Expand and collapse folders.
+- Upload files.
+- Search files.
+- Manage project structure.
+
+Support common file extensions.
+
+Examples:
+
+- .html
+- .css
+- .js
+- .jsx
+- .ts
+- .tsx
+- .json
+- .py
+- .java
+- .kt
+- .php
+- .sql
+- .md
+
+B. Code editor
+
+Integrate Monaco Editor.
+
+The coding environment must provide:
+
+- Syntax highlighting.
+- Code completion.
+- IntelliSense where supported.
+- Line numbering.
+- Automatic indentation.
+- Bracket matching.
+- Code formatting.
+- Find and replace.
+- Multiple tabs.
+- Error highlighting.
+- Keyboard shortcuts.
+- Theme customization within the dark design system.
+- File navigation.
+
+C. Live application preview
+
+Build a dedicated preview panel.
+
+The instructor should be able to write HTML, CSS and JavaScript and immediately see the rendered result.
+
+When the instructor changes code, the preview should update automatically.
+
+Support:
+
+- Live preview.
+- Refresh preview.
+- Full-screen preview.
+- Responsive viewport switching.
+- Preview error handling.
+- Preview loading indicators.
+- Preview URL management.
+
+For supported frameworks, enable project-based preview environments.
+
+D. Terminal
+
+Provide an integrated terminal interface.
+
+Support permitted commands within an isolated execution environment.
+
+Display:
+
+- Command output.
+- Errors.
+- Warnings.
+- Execution status.
+- Build logs.
+
+Never expose the host operating system or unrestricted server shell to classroom users.
+
+E. Instructor toolbar
+
+Include:
+
+- Save Project.
+- Run.
+- Stop.
+- Preview.
+- Share Session.
+- Full Screen.
+- Settings.
+
+Display a clear LIVE indicator whenever a classroom session is active.
+
+---
+
+7. REAL-TIME COLLABORATIVE CLASSROOM SYNCHRONIZATION
+
+This feature must receive special engineering attention.
+
+The instructor is the authoritative source of the classroom coding session.
+
+When the instructor types code, every connected student should see the changes in real time.
+
+Students must not need to refresh their browsers.
+
+Synchronization requirements
+
+Synchronize:
+
+- Code changes.
+- Active file.
+- File creation.
+- File deletion.
+- File renaming.
+- Editor scroll position.
+- Cursor position.
+- Selected code.
+- Current workspace.
+- Preview output.
+- Classroom activity.
+- Board presentation state.
+
+Use Yjs for collaborative document synchronization and WebSockets for event distribution.
+
+Maintain a persistent server-authoritative project state with appropriate recovery and reconnection mechanisms.
+
+Instructor permissions
+
+The instructor has full editing privileges.
+
+The instructor can:
+
+- Write code.
+- Modify files.
+- Execute code.
+- Switch files.
+- Change the preview.
+- Control the teaching workspace.
+
+Student permissions
+
+By default, students must have read-only access to the instructor's shared coding environment.
+
+Students can:
+
+- Observe code changes.
+- Follow the instructor's cursor.
+- View the live preview.
+- Switch between permitted classroom panels.
+- Ask questions.
+- React to the teaching session.
+
+Students must not accidentally modify the instructor's source code.
+
+In the future, implement an optional collaborative exercise mode where instructors can temporarily grant individual students or groups editing privileges.
+
+---
+
+8. CLASSROOM COMMUNICATION AND LIVE AUDIO
+
+Integrate LiveKit to provide real-time classroom communication.
+
+The instructor should be able to speak to students while teaching.
+
+Students should hear the instructor clearly without needing to leave the coding environment.
+
+Audio features
+
+- Instructor microphone control.
+- Student microphone permissions.
+- Mute and unmute.
+- Speaker selection.
+- Microphone selection.
+- Audio connection indicators.
+- Participant audio status.
+- Network quality indicators.
+- Reconnection handling.
+
+The instructor must be able to control student microphone permissions.
+
+Default behavior:
+
+- Instructor microphone: enabled when explicitly activated.
+- Student microphones: muted by default.
+- Instructor can selectively permit students to speak.
+- Students cannot override instructor-controlled restrictions.
+
+Video capability
+
+Provide an optional video communication mode.
+
+The instructor can enable or disable their camera.
+
+Students can view the instructor when video is enabled.
+
+Video must be optional so that classrooms can operate using audio alone.
+
+Provide clear camera and microphone permission indicators.
+
+---
+
+9. RIGHT-HAND CLASSROOM PANEL
+
+Build a contextual right-hand panel inside the classroom workspace.
+
+This panel should contain the following tabs:
+
+1. Participants.
+2. Board.
+3. Questions.
+4. Resources.
+5. Chat.
+
+The panel should be collapsible and resizable.
+
+The instructor and students must see the relevant information based on their permissions.
+
+Participants tab
+
+Display all connected students.
+
+Show:
+
+- Name.
+- Profile image.
+- Online/offline status.
+- Microphone status.
+- Connection quality.
+- Participation status.
+
+The instructor should be able to manage participants.
+
+Board tab
+
+The board is a teaching presentation environment.
+
+The instructor must be able to upload and present:
+
+- PDF documents.
+- Images.
+- Videos.
+- GIF files.
+- Screenshots.
+- Diagrams.
+- Learning materials.
+
+Support PDF page navigation, zooming, fitting to screen and full-screen presentation.
+
+For images, provide zoom and fit-to-screen controls.
+
+For videos, provide playback, pause and seeking controls.
+
+The instructor's presentation state must synchronize with students.
+
+For example:
+
+If the instructor opens page 5 of an uploaded PDF, students should automatically see page 5.
+
+If the instructor switches to an image, the students should see the same image.
+
+If the instructor changes a video playback position, synchronize the presentation where technically appropriate.
+
+Students should have permission-based access to the resources.
+
+The instructor should be able to upload multiple resources and organize them by classroom.
+
+Resources tab
+
+Display the classroom's uploaded resources in an organized library.
+
+Allow filtering by:
+
+- PDF.
+- Images.
+- Videos.
+- GIFs.
+- Other supported attachments.
+
+Allow students to view and download resources when the instructor permits it.
+
+---
+
+10. QUESTIONS AND STUDENT INTERACTION SYSTEM
+
+Create a dedicated Questions tab.
+
+This is an essential classroom communication feature.
+
+Students must be able to submit questions while following the lesson.
+
+There must be two primary submission methods:
+
+1. Written questions.
+2. Voice-note questions.
+
+Written questions
+
+Students should be able to:
+
+- Type a question.
+- Submit it.
+- Attach a relevant screenshot where permitted.
+- Identify the file or topic they are asking about.
+- View submission status.
+
+The instructor should receive the question immediately.
+
+Display questions in an organized queue.
+
+Each question should have a status:
+
+- Pending.
+- In Progress.
+- Answered.
+- Archived.
+
+The instructor should be able to:
+
+- Open a question.
+- Respond with written feedback.
+- Respond verbally.
+- Mark it answered.
+- Pin important questions.
+- Archive questions.
+
+Voice-note questions
+
+Integrate browser-based audio recording.
+
+Students should be able to record and submit audio questions.
+
+Requirements:
+
+- Start recording.
+- Pause recording.
+- Resume recording.
+- Stop recording.
+- Preview recording.
+- Delete recording.
+- Submit recording.
+
+Store voice recordings securely using object storage.
+
+Display the voice note in the instructor's question queue with an audio player.
+
+The instructor must be able to listen to the voice question and respond.
+
+Permission timer system
+
+Implement a controlled question-submission permission system.
+
+The instructor must have control over when students can submit written and voice questions.
+
+Provide controls for:
+
+- Enable written questions.
+- Disable written questions.
+- Enable voice questions.
+- Disable voice questions.
+- Set submission duration.
+- Set a countdown timer.
+- Open question submission for everyone.
+- Grant permission to individual students.
+- Close the submission window.
+
+Example:
+
+The instructor opens the question window for 5 minutes.
+
+Students see a countdown timer.
+
+They can submit questions during the available period.
+
+When the timer reaches zero, the submission interface becomes disabled automatically.
+
+The instructor can extend the timer or reopen submissions.
+
+The backend must enforce these permissions. Do not rely exclusively on frontend timers.
+
+Store submission timestamps and permission history.
+
+---
+
+11. STUDENT REACTIONS AND ENGAGEMENT
+
+Build an interactive reaction system.
+
+Students should be able to react to the instructor's teaching session.
+
+Support:
+
+- Like.
+- Applause.
+- Understanding.
+- Need clarification.
+- Raise hand.
+
+Use professional animated Lucide icons and subtle visual feedback.
+
+Avoid turning the classroom into a distracting social media interface.
+
+The instructor should see aggregated reactions and raised hands.
+
+---
+
+12. SUBSCRIPTION AND PAYMENT SYSTEM
+
+Implement a fully integrated subscription management system.
+
+The platform should support a free entry-level account and three paid subscription plans.
+
+The subscription model must enforce classroom capacity, not merely display pricing information.
+
+Pricing structure
+
+Plan| Price
+Free| $0
+Starter| $20
+Professional| $100
+Enterprise| $250
+
+Paid prices should be configurable from the administrator dashboard.
+
+Use monthly billing as the initial default, with the architecture supporting annual billing later.
+
+Free plan
+
+- Create and manage classrooms within free-tier limits.
+- Maximum of 10 students per classroom.
+- Access the essential coding environment.
+- Basic real-time synchronization.
+- Basic question management.
+- Limited resource storage.
+
+Starter — $20
+
+- Higher student capacity.
+- Expanded classroom functionality.
+- Live coding synchronization.
+- Audio communication.
+- PDF and media uploads.
+- Question and voice-note management.
+- Increased storage limits.
+
+Professional — $100
+
+- Higher classroom capacity.
+- Multiple active classrooms.
+- Expanded storage.
+- Advanced classroom management.
+- Enhanced participant management.
+- Advanced teaching resources.
+- Priority processing and support.
+
+Enterprise — $250
+
+- Highest configurable classroom capacity.
+- Multiple instructors where authorized.
+- Advanced administrative controls.
+- Expanded storage and resource limits.
+- Advanced analytics.
+- Organization-level management.
+- Priority support.
+
+IMPORTANT:
+
+Do not hardcode arbitrary student limits for the paid plans.
+
+Create a subscription entitlement system where the administrator can configure:
+
+- Maximum students per classroom.
+- Maximum active classrooms.
+- Maximum simultaneous sessions.
+- Storage capacity.
+- Upload limits.
+- Instructor accounts.
+- Available features.
+
+When a free user attempts to admit an eleventh student, display an elegant upgrade modal.
+
+The upgrade modal must explain the limitation and provide links to available plans.
+
+Payment functionality
+
+Integrate Stripe and Paystack.
+
+Implement:
+
+- Checkout.
+- Subscription creation.
+- Payment verification.
+- Webhook processing.
+- Subscription renewal.
+- Subscription cancellation.
+- Failed payment handling.
+- Upgrade.
+- Downgrade.
+- Billing history.
+- Invoices and receipts.
+- Subscription expiration.
+- Grace periods.
+
+Never trust payment success information supplied by the browser.
+
+Verify payments server-side and use signed webhooks with idempotent event processing.
+
+The subscription status must automatically update the user's entitlements.
+
+---
+
+13. AUTHENTICATION AND ACCOUNT MANAGEMENT
+
+Implement secure authentication.
+
+Support:
+
+- Email registration.
+- Email login.
+- Password reset.
+- Email verification.
+- Google authentication.
+- Secure session management.
+- Logout from all devices.
+
+Account roles:
+
+1. Platform Administrator.
+2. Instructor.
+3. Student.
+
+Users should be able to register as instructors or students.
+
+Instructors should have access to classroom creation and teaching tools.
+
+Students should have access to joined classrooms and learning resources.
+
+Implement role-based access control and server-side authorization.
+
+Prevent students from accessing instructor-only administrative functions.
+
+---
+
+14. STUDENT JOINING EXPERIENCE
+
+Create a dedicated student joining workflow.
+
+When an instructor shares an invitation link, students should be able to open it and join the appropriate classroom.
+
+The flow should be:
+
+1. Student opens invitation link.
+2. Application verifies the invitation.
+3. Student logs in or creates an account.
+4. Student sees classroom details.
+5. Student requests to join if approval is required.
+6. Instructor approves or rejects the request when applicable.
+7. Student enters the live classroom.
+
+Display a professional waiting screen when a class has not started.
+
+Once admitted, students should enter the synchronized classroom workspace.
+
+The student interface must clearly distinguish:
+
+- Coding workspace.
+- Live preview.
+- Board.
+- Questions.
+- Participants.
+- Chat.
+
+The student should be able to switch between the coding screen and teaching board without losing their classroom connection.
+
+---
+
+15. ADMINISTRATOR DASHBOARD
+
+Build a comprehensive platform administration dashboard.
+
+The administrator should have complete operational visibility.
+
+Dashboard overview
+
+Display:
+
+- Total registered users.
+- Total instructors.
+- Total students.
+- Active classrooms.
+- Live sessions.
+- Total subscriptions.
+- Revenue.
+- Failed payments.
+- Storage consumption.
+- Platform activity.
+
+User management
+
+Allow administrators to:
+
+- Search users.
+- View user profiles.
+- Suspend accounts.
+- Reactivate accounts.
+- Assign authorized roles.
+- Review account activity.
+- View subscription status.
+
+Classroom management
+
+Allow administrators to:
+
+- View classrooms.
+- Monitor active sessions.
+- Review reported classrooms.
+- Suspend abusive sessions.
+- Review classroom metadata.
+
+Subscription management
+
+Administrators must be able to:
+
+- Configure subscription prices.
+- Configure subscription limits.
+- Manage available plans.
+- Review transactions.
+- View failed payments.
+- Manage promotional codes.
+
+Platform settings
+
+Provide controls for:
+
+- Branding.
+- Email notifications.
+- Storage limits.
+- File upload restrictions.
+- Security settings.
+- Classroom defaults.
+- Payment provider configuration.
+
+All administrative operations must be logged.
+
+---
+
+16. NOTIFICATIONS AND COMMUNICATION
+
+Build a notification infrastructure.
+
+Support in-app notifications and email notifications.
+
+Notify users about:
+
+- Classroom invitations.
+- Upcoming classes.
+- Class starting.
+- Class ending.
+- New classroom resources.
+- Instructor announcements.
+- New question responses.
+- Subscription renewals.
+- Payment failures.
+- Account security events.
+
+Implement real-time notification delivery using WebSockets where appropriate.
+
+Allow users to manage notification preferences.
+
+---
+
+17. DATABASE ARCHITECTURE
+
+Design a normalized, scalable PostgreSQL database.
+
+Create appropriate tables and relationships.
+
+Core entities should include:
+
+- Users
+- UserProfiles
+- UserRoles
+- Sessions
+- Classrooms
+- ClassroomMembers
+- ClassroomInvitations
+- ClassroomSessions
+- ClassroomAttendance
+- Projects
+- ProjectFiles
+- ProjectSnapshots
+- CollaborativeDocuments
+- PreviewEnvironments
+- Resources
+- ResourceFiles
+- BoardPresentations
+- BoardPresentationStates
+- Questions
+- QuestionResponses
+- VoiceNotes
+- QuestionPermissions
+- Reactions
+- ChatMessages
+- Notifications
+- SubscriptionPlans
+- UserSubscriptions
+- Payments
+- PaymentEvents
+- Invoices
+- AuditLogs
+- PlatformSettings
+
+Implement:
+
+- Database indexes.
+- Foreign-key constraints.
+- Appropriate cascading rules.
+- Transaction management.
+- Pagination.
+- Soft deletion where necessary.
+- Database migrations.
+- Backup and recovery procedures.
+
+Use UTC for stored timestamps and display dates in the user's local timezone.
+
+---
+
+18. SECURITY AND DATA PROTECTION
+
+Security must be implemented from the beginning.
+
+Do not treat it as a final development step.
+
+Implement:
+
+- HTTPS.
+- Secure cookies.
+- CSRF protection where applicable.
+- XSS protection.
+- SQL injection prevention.
+- Input validation.
+- Rate limiting.
+- Secure authentication.
+- Role-based authorization.
+- WebSocket authentication.
+- Signed upload URLs.
+- File type validation.
+- Malware scanning for uploaded files.
+- Secure password hashing.
+- API access controls.
+- Secrets management.
+- Audit logging.
+
+Classroom security
+
+Only authorized classroom participants should access classroom events and resources.
+
+Prevent unauthorized users from:
+
+- Reading private classroom code.
+- Listening to private classroom audio.
+- Downloading restricted resources.
+- Submitting questions to unauthorized sessions.
+- Modifying instructor projects.
+- Accessing another user's classroom history.
+
+Code execution security
+
+Treat every executable project as untrusted.
+
+Use isolated execution environments with:
+
+- CPU limits.
+- Memory limits.
+- Execution timeouts.
+- Network restrictions.
+- Filesystem isolation.
+- Process restrictions.
+- Automatic environment cleanup.
+
+Do not expose API keys, database credentials or infrastructure secrets to the code editor or preview iframe.
+
+Privacy
+
+Provide:
+
+- Privacy policy.
+- Terms of service.
+- User data deletion workflow.
+- Account export functionality.
+- Consent management for recording.
+- Clear resource access permissions.
+
+---
+
+19. PERFORMANCE AND SCALABILITY
+
+Architect the platform to support growth from a small teaching community to a large international learning platform.
+
+Optimize for:
+
+- Fast initial page loading.
+- Efficient code synchronization.
+- Low-latency classroom events.
+- Reliable audio communication.
+- Efficient resource delivery.
+- Database query optimization.
+- Redis caching.
+- Background processing.
+- CDN delivery.
+- Connection recovery.
+- Horizontal backend scaling.
+
+Do not promise unlimited simultaneous users without capacity testing.
+
+Create load tests that simulate:
+
+- 10 students.
+- 50 students.
+- 100 students.
+- 250 students.
+- 500 students.
+
+Test multiple simultaneous classrooms as well as individual classroom capacity.
+
+Monitor:
+
+- API response times.
+- WebSocket latency.
+- Audio connection quality.
+- Database performance.
+- Memory consumption.
+- CPU utilization.
+- Error rates.
+
+Implement structured logging, distributed tracing, monitoring and alerting.
+
+---
+
+20. API ARCHITECTURE
+
+Build documented, versioned APIs.
+
+Suggested route structure:
+
+Authentication
+
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- POST /api/v1/auth/logout
+- POST /api/v1/auth/forgot-password
+- POST /api/v1/auth/reset-password
+
+Classrooms
+
+- POST /api/v1/classrooms
+- GET /api/v1/classrooms
+- GET /api/v1/classrooms/:id
+- PATCH /api/v1/classrooms/:id
+- DELETE /api/v1/classrooms/:id
+- POST /api/v1/classrooms/:id/start
+- POST /api/v1/classrooms/:id/end
+
+Participants
+
+- GET /api/v1/classrooms/:id/participants
+- POST /api/v1/classrooms/:id/join
+- POST /api/v1/classrooms/:id/invitations
+- DELETE /api/v1/classrooms/:id/participants/:userId
+
+Projects
+
+- POST /api/v1/projects
+- GET /api/v1/projects/:id
+- PATCH /api/v1/projects/:id
+- POST /api/v1/projects/:id/files
+- DELETE /api/v1/projects/:id/files/:fileId
+- POST /api/v1/projects/:id/run
+
+Resources
+
+- POST /api/v1/resources/upload
+- GET /api/v1/classrooms/:id/resources
+- DELETE /api/v1/resources/:id
+
+Questions
+
+- POST /api/v1/questions
+- GET /api/v1/classrooms/:id/questions
+- PATCH /api/v1/questions/:id
+- POST /api/v1/questions/:id/respond
+
+Question permissions
+
+- POST /api/v1/classrooms/:id/question-permissions
+- GET /api/v1/classrooms/:id/question-permissions
+- PATCH /api/v1/classrooms/:id/question-permissions
+
+Subscriptions
+
+- GET /api/v1/subscriptions/plans
+- POST /api/v1/subscriptions/checkout
+- GET /api/v1/subscriptions/current
+- POST /api/v1/subscriptions/cancel
+- POST /api/v1/payments/webhooks/stripe
+- POST /api/v1/payments/webhooks/paystack
+
+Use Swagger/OpenAPI for API documentation.
+
+All endpoints must have appropriate authentication, validation, error handling and authorization.
+
+---
+
+21. REAL-TIME EVENT ARCHITECTURE
+
+Define an organized event system.
+
+Examples:
+
+- classroom:joined
+- classroom:left
+- classroom:started
+- classroom:ended
+- classroom:paused
+- participant:updated
+- participant:removed
+- editor:document-updated
+- editor:cursor-updated
+- editor:active-file-changed
+- project:file-created
+- project:file-deleted
+- preview:updated
+- board:resource-changed
+- board:page-changed
+- board:playback-updated
+- question:submitted
+- question:answered
+- question:permission-opened
+- question:permission-closed
+- reaction:created
+- notification:created
+
+Every event must be authenticated and authorized.
+
+Implement reconnection handling, heartbeat mechanisms, event ordering where needed and recovery from missed updates.
+
+Avoid broadcasting sensitive data to unauthorized participants.
+
+---
+
+22. COMPLETE PAGE STRUCTURE
+
+Build the following pages:
+
+1. Landing Page.
+2. Registration Page.
+3. Login Page.
+4. Forgot Password Page.
+5. Email Verification Page.
+6. Instructor Dashboard.
+7. Student Dashboard.
+8. Classes Page.
+9. Create Classroom Page.
+10. Classroom Details Page.
+11. Live Coding Studio.
+12. Teaching Board.
+13. Participants Page.
+14. Questions Page.
+15. Classroom History Page.
+16. Resource Library.
+17. Subscription Plans Page.
+18. Checkout Page.
+19. Billing History Page.
+20. User Settings.
+21. Profile Settings.
+22. Notifications Page.
+23. Help and Support.
+24. Administrator Dashboard.
+25. Administrator User Management.
+26. Administrator Classroom Management.
+27. Administrator Subscription Management.
+28. Administrator Platform Settings.
+
+All pages must be connected through functional navigation and authorization.
+
+---
+
+23. LANDING PAGE DESIGN
+
+Create a professional landing page that introduces Virtual Class Studio.
+
+Use the same dark visual identity.
+
+Hero headline:
+
+Learn to Code. Watch It Happen. Build Together.
+
+Supporting text:
+
+Virtual Class Studio brings instructors and learners into one interactive environment where coding, live demonstrations, collaborative learning and real-time communication happen together.
+
+Primary CTA:
+Start Teaching
+
+Secondary CTA:
+Join a Classroom
+
+Include sections for:
+
+- How Virtual Class Studio Works.
+- Live Coding Environment.
+- Real-Time Learning.
+- Interactive Teaching Board.
+- Student Questions and Feedback.
+- Flexible Subscription Plans.
+- Frequently Asked Questions.
+- Footer.
+
+Use animated product illustrations and interface previews that reflect the actual application.
+
+Do not create misleading claims about features that have not been implemented.
+
+---
+
+24. TESTING AND QUALITY ASSURANCE
+
+Implement comprehensive testing.
+
+Frontend testing
+
+- Component tests.
+- UI interaction tests.
+- Form validation tests.
+- Responsive layout tests.
+- Authentication flow tests.
+
+Backend testing
+
+- Unit tests.
+- API integration tests.
+- Database tests.
+- Authorization tests.
+- Payment webhook tests.
+
+Real-time testing
+
+Test synchronization with multiple connected browser sessions.
+
+Verify that:
+
+- Code changes appear on student screens.
+- File changes synchronize.
+- Preview changes propagate.
+- Audio connections work.
+- Board navigation synchronizes.
+- Questions arrive correctly.
+- Question timers are enforced.
+- Reconnecting students recover the correct classroom state.
+
+Payment testing
+
+Test successful payments, failed payments, duplicate webhook events, subscription renewals, cancellations and upgrades.
+
+Security testing
+
+Perform vulnerability scanning, dependency auditing, access-control testing and isolated-code-execution testing.
+
+Use Playwright for end-to-end testing.
+
+The application must not be considered production-ready until its essential workflows pass.
+
+---
+
+25. DEVELOPMENT AND DEPLOYMENT REQUIREMENTS
+
+Organize the source code into a maintainable architecture.
+
+Recommended project structure:
+
+virtual-class-studio/
+
+- apps/
+  - web/
+  - api/
+  - realtime/
+  - worker/
+- packages/
+  - ui/
+  - shared/
+  - types/
+  - validation/
+  - configuration/
+- infrastructure/
+  - docker/
+  - deployment/
+  - monitoring/
+- docs/
+  - architecture/
+  - api/
+  - security/
+- tests/
+  - integration/
+  - e2e/
+- docker-compose.yml
+- .env.example
+- README.md
+
+Implement:
+
+- Docker configuration.
+- Local development environment.
+- Database migrations.
+- Seed scripts.
+- Environment configuration.
+- Production build scripts.
+- CI/CD pipelines.
+- Automated testing.
+- Error monitoring.
+- Backup procedures.
+
+Provide complete setup and deployment documentation.
+
+Never commit real secrets or production credentials to source control.
+
+---
+
+26. IMPLEMENTATION PRIORITIES
+
+Build the platform in the following engineering phases.
+
+Phase 1: Core foundation
+
+- Project architecture.
+- Database.
+- Authentication.
+- Role management.
+- Dark UI design system.
+- Main navigation.
+- User dashboards.
+
+Phase 2: Classroom infrastructure
+
+- Classroom creation.
+- Invitations.
+- Student joining.
+- Participant management.
+- Classroom lifecycle.
+
+Phase 3: Coding studio
+
+- Monaco Editor.
+- File explorer.
+- Project management.
+- Terminal.
+- Code execution.
+- Live preview.
+
+Phase 4: Real-time collaboration
+
+- WebSocket infrastructure.
+- Yjs synchronization.
+- Live instructor coding.
+- Student read-only viewing.
+- Cursor synchronization.
+- Preview synchronization.
+
+Phase 5: Communication
+
+- LiveKit integration.
+- Audio communication.
+- Optional video.
+- Microphone permissions.
+- Connection management.
+
+Phase 6: Teaching board
+
+- PDF uploads.
+- Image uploads.
+- Video uploads.
+- GIF uploads.
+- Presentation synchronization.
+- Resource management.
+
+Phase 7: Questions and interaction
+
+- Written questions.
+- Voice-note recording.
+- Permission timer.
+- Instructor response management.
+- Student reactions.
+
+Phase 8: Monetization
+
+- Subscription plans.
+- Stripe.
+- Paystack.
+- Payment verification.
+- Webhooks.
+- Entitlement enforcement.
+
+Phase 9: Administration
+
+- Analytics.
+- User management.
+- Classroom monitoring.
+- Subscription configuration.
+- Platform settings.
+
+Phase 10: Production readiness
+
+- Security auditing.
+- Performance testing.
+- Load testing.
+- Monitoring.
+- CI/CD.
+- Deployment.
+- Documentation.
+
+---
+
+27. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when the following conditions are satisfied:
+
+1. An instructor can create an account and log in.
+2. An instructor can create a real classroom.
+3. The platform generates a secure joining link.
+4. A student can register and join through that link.
+5. The student can enter the classroom without refreshing the application repeatedly.
+6. The instructor can write actual code inside Monaco Editor.
+7. Students can see the instructor's code changes in real time.
+8. The instructor can execute code and display its actual output.
+9. Students can see the synchronized application preview.
+10. The instructor can communicate through live audio.
+11. Students can hear the instructor.
+12. The instructor can manage microphone permissions.
+13. The instructor can upload PDFs, images, videos and GIFs.
+14. Students can see the instructor's teaching materials.
+15. The instructor can navigate teaching materials and synchronize the presentation.
+16. Students can submit written questions.
+17. Students can record and submit voice-note questions.
+18. The instructor can control question-submission permissions through a timer.
+19. The instructor can answer and manage submitted questions.
+20. Students can react and raise their hands.
+21. The subscription system can successfully process real payments.
+22. Free-tier classroom capacity is enforced.
+23. Paid subscription entitlements are automatically applied.
+24. Administrators can manage users, classrooms and subscription plans.
+25. Classroom history and attendance are persisted.
+26. Unauthorized users cannot access private classroom information.
+27. The application works responsively on desktop, tablet and mobile.
+28. Essential workflows pass automated end-to-end tests.
+
+---
+
+28. FINAL INSTRUCTIONS TO THE ENGINEERING AGENT
+
+Approach this project as a serious commercial SaaS product.
+
+Do not compromise the quality of the architecture for the sake of quickly generating a visually attractive interface.
+
+The interface must be beautiful, but functionality, security, reliability and maintainability are equally important.
+
+Prioritize real-time synchronization because it is the foundation of the entire teaching experience.
+
+Make sure the teacher and students experience the same classroom state, with permissions determining what each person can do.
+
+Every major feature must communicate with the backend and persist its relevant data.
+
+Build reusable components, modular services, strongly typed interfaces and clean application logic.
+
+Do not leave disconnected pages, nonfunctional buttons or unfinished integrations.
+
+Do not claim that an integration works until it has been configured and tested.
+
+Where an external provider requires credentials, implement the complete integration and document the exact environment variables and configuration steps required to activate it.
+
+Do not silently substitute a fake implementation when credentials are unavailable.
+
+THE FINAL PRODUCT MUST BE A FULLY FUNCTIONAL, SECURE, SCALABLE AND DEPLOYABLE VIRTUAL CLASSROOM PLATFORM.
+
+The finished application should feel like a combination of a professional VS Code development environment, an interactive online classroom, a synchronized presentation studio and a real-time collaborative learning platform.
+
+PRODUCT IDENTITY
+
+Product: Virtual Class Studio
+
+Tagline: Code Together. Learn in Real Time.
+
+Mission: To make technical education more interactive, visual, accessible and collaborative by bringing instructors and learners into one real-time digital teaching environment.
+
+Design philosophy: Minimalist. Dark. Intelligent. Professional. Interactive.
+
+Engineering philosophy: Production first. Real integrations. Secure architecture. Scalable infrastructure. Exceptional user experience.
+
+Build the actual product. Not a prototype.

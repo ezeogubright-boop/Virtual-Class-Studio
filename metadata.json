@@ -1,0 +1,6 @@
+{
+  "name": "Virtual Class Studio",
+  "description": "Real-time collaborative coding studio, synchronized teaching board, live audio/video classroom, and interactive learning platform.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
